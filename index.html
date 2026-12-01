@@ -67,6 +67,11 @@
   tr.foco td.in{background:#E1F4E8} tr.foco td.cod,tr.foco td.pn{background:#A9DDBC;color:#0A4F27}
   tr.foco td.in input:focus{background:#fff}
   #wrap{padding:16px 24px 24px}
+  .abas{display:flex;gap:8px;margin:16px 24px 0}
+  .aba{height:38px;padding:0 22px;border:1px solid var(--border-default);background:var(--surface-card);color:var(--text-body);border-radius:10px;font:600 14px "Urbanist",sans-serif;cursor:pointer}
+  .aba:hover{background:var(--surface-hover)} .aba.on{background:var(--green-600);border-color:var(--green-600);color:#fff}
+  .folha.larga{width:min(860px,100%)}
+  td.in.ob{text-align:left} td.in.ob input{text-align:left;padding:0 8px;font:500 12px "Urbanist",Arial,sans-serif}
   @media screen{
     #app:not([hidden]){display:flex;flex-direction:column;height:100vh}
     #bar{flex:none}
@@ -74,14 +79,14 @@
     #wrap>.folha{margin:16px 24px}
     #wrap>.rodape{margin:12px 24px 24px}
   }
-  @media (max-width:760px){ #bar{padding:10px 12px} #bar button{height:44px} #bar .ic{width:44px} #wrap>.folha{margin:12px!important} #bar .seg button{height:40px} }
+  @media (max-width:760px){ #bar{padding:10px 12px} #bar button{height:44px} #bar .ic{width:44px} #wrap>.folha{margin:12px!important} #bar .seg button{height:40px} .abas{margin:12px 12px 0} .aba{height:44px;flex:1} }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   @page{size:A4 portrait;margin:6mm}
   @media print{
-    body{background:#fff} #bar,#login,.rodape{display:none!important}
+    body{background:#fff} #bar,#login,.rodape,.abas{display:none!important}
     #wrap{padding:0;overflow:visible} #app{display:block!important;height:auto!important}
     .folha{padding:0;width:100%;background:none;border:0;border-radius:0;box-shadow:none;animation:none}
-    html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    html{-webkit-print-color-adjust:exact;print-color-adjust:exact} .folha.larga{width:100%} td.in.ob input{font-size:8px}
     th{position:static!important} td,th{height:4.35mm!important;font-size:8px} td.in input{font-size:8.5px}
     tr.foco td.in{background:#fff} tr.foco td.cod,tr.foco td.pn{background:var(--surface-sunken);color:var(--text-strong)}
     .titulo{font-size:12px}
@@ -116,10 +121,11 @@
     <button id="bImp"><svg viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Imprimir</button>
   </div>
   <div id="wrap">
+    <div class="abas" id="abas"><button class="aba on" data-a="estoque">Estoque</button><button class="aba" data-a="quebra">Quebra</button></div>
     <div class="folha" id="folha"><div id="conteudo"></div></div>
     <div class="rodape">
-      Digite a quantidade em estoque de cada produto. Tudo salva sozinho. Produto sem contagem fica em branco; se não tem nada, digite 0.
-      &nbsp;·&nbsp;versão 01/12-A<span id="spSenha">&nbsp;·&nbsp;<a id="lnkSenha">Gerar código de nova senha</a></span>
+      <span id="rtxt">Digite a quantidade em estoque de cada produto. Tudo salva sozinho. Produto sem contagem fica em branco; se não tem nada, digite 0.</span>
+      &nbsp;·&nbsp;versão 01/12-B<span id="spSenha">&nbsp;·&nbsp;<a id="lnkSenha">Gerar código de nova senha</a></span>
     </div>
   </div>
 </div>
@@ -148,6 +154,7 @@ let segunda = segundaDe(new Date()), diaSel = 0;
 const dataDia = i => { const d=new Date(segunda); d.setDate(d.getDate()+i); return d; };
 function diaInicial(){ const h=new Date(), w=h.getDay(); return (iso(segundaDe(h))!==iso(segunda)||w===0)?0:w-1; }
 
+let aba=(()=>{try{return sessionStorage.getItem("es_aba")==="quebra"?"quebra":"estoque"}catch(e){return "estoque"}})();
 let dados = {}; const pend = new Set(); const timers = {};
 const lsGet = k => { try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null} };
 const lsSet = (k,v) => { try{localStorage.setItem(k,JSON.stringify(v))}catch(e){} };
@@ -163,7 +170,8 @@ function enviar(id,val){
   },500);
 }
 function salvar(id,val){ lsSet("es_"+iso(dataDia(diaSel)),dados); enviar(id,val); }
-function mostrarPor(){ $("#por").textContent = dados._por ? "Último lançamento: "+dados._por+(dados._em?" às "+dados._em:"") : "Nenhum lançamento neste dia ainda."; }
+function metaK(){ return aba==="quebra"?["_porq","_emq"]:["_por","_em"]; }
+function mostrarPor(){ const [ka,kb]=metaK(); $("#por").textContent = dados[ka] ? "Último lançamento: "+dados[ka]+(dados[kb]?" às "+dados[kb]:"") : "Nenhum lançamento neste dia ainda."; }
 async function carregar(){
   const dia = iso(dataDia(diaSel));
   dados = lsGet("es_"+dia) || {}; desenhar();
@@ -195,9 +203,16 @@ function desenhar(){
   const a=dataDia(0), z=dataDia(5);
   $("#semana").textContent = "Semana "+pad(a.getDate())+"/"+pad(a.getMonth()+1)+" a "+pad(z.getDate())+"/"+pad(z.getMonth()+1);
   const dt=dataDia(diaSel);
-  let h=`<div class="titulo">${br(dt)} — ${DIAS[diaSel]} — ESTOQUE — UNIÃO DISTRIBUIDORA | TAKAARA</div><div class="por" id="por"></div>`;
-  h+='<table><colgroup><col style="width:14%"><col style="width:56%"><col style="width:30%"></colgroup><tr><th>COD.</th><th>PRODUTO</th><th>ESTOQUE</th></tr>';
-  PRODS.forEach((p,r)=>{ h+=`<tr class="${r%2?"":"z"}"><td class="cod">${p[0]}</td><td class="pn" title="${esc(p[1])}">${esc(p[1])}</td><td class="in"><input inputmode="decimal" data-id="e${p[0]}" autocomplete="off"></td></tr>`; });
+  const Q=aba==="quebra";
+  $("#folha").classList.toggle("larga",Q);
+  document.querySelectorAll(".aba").forEach(b=>b.classList.toggle("on",b.dataset.a===aba));
+  $("#rtxt").textContent = Q ? "Digite a quantidade quebrada de cada produto e, se quiser, uma observação. Tudo salva sozinho. Produto sem quebra fica em branco." : "Digite a quantidade em estoque de cada produto. Tudo salva sozinho. Produto sem contagem fica em branco; se não tem nada, digite 0.";
+  let h=`<div class="titulo">${br(dt)} — ${DIAS[diaSel]} — ${Q?"QUEBRA":"ESTOQUE"} — UNIÃO DISTRIBUIDORA | TAKAARA</div><div class="por" id="por"></div>`;
+  h+= Q ? '<table><colgroup><col style="width:10%"><col style="width:34%"><col style="width:16%"><col style="width:40%"></colgroup><tr><th>COD.</th><th>PRODUTO</th><th>QUEBRA</th><th>OBSERVAÇÃO</th></tr>'
+        : '<table><colgroup><col style="width:14%"><col style="width:56%"><col style="width:30%"></colgroup><tr><th>COD.</th><th>PRODUTO</th><th>ESTOQUE</th></tr>';
+  PRODS.forEach((p,r)=>{ h+= Q
+    ? `<tr class="${r%2?"":"z"}"><td class="cod">${p[0]}</td><td class="pn" title="${esc(p[1])}">${esc(p[1])}</td><td class="in"><input inputmode="decimal" data-id="q${p[0]}" autocomplete="off"></td><td class="in ob"><input type="text" maxlength="120" data-id="o${p[0]}" autocomplete="off"></td></tr>`
+    : `<tr class="${r%2?"":"z"}"><td class="cod">${p[0]}</td><td class="pn" title="${esc(p[1])}">${esc(p[1])}</td><td class="in"><input inputmode="decimal" data-id="e${p[0]}" autocomplete="off"></td></tr>`; });
   h+='</table>';
   $("#conteudo").innerHTML=h;
   document.querySelectorAll("input[data-id]").forEach(el=>{ el.value = dados[el.dataset.id] ?? ""; });
@@ -207,8 +222,8 @@ document.addEventListener("input",e=>{
   const el=e.target; if(!(el.dataset&&el.dataset.id&&el.tagName==="INPUT")) return;
   const id=el.dataset.id, v=el.value;
   if (v==="") delete dados[id]; else dados[id]=v;
-  dados._por = ROLE.nome; dados._em = new Date().toLocaleTimeString("pt-BR").slice(0,5); mostrarPor();
-  salvar(id,v); enviar("_por",dados._por); enviar("_em",dados._em);
+  const [ka,kb]=metaK(); dados[ka] = ROLE.nome; dados[kb] = new Date().toLocaleTimeString("pt-BR").slice(0,5); mostrarPor();
+  salvar(id,v); enviar(ka,dados[ka]); enviar(kb,dados[kb]);
 });
 function limparFoco(){ document.querySelectorAll("tr.foco").forEach(x=>x.classList.remove("foco")); }
 document.addEventListener("focusin",e=>{ limparFoco(); if(e.target.matches&&e.target.matches("input[data-id]")) e.target.closest("tr").classList.add("foco"); });
@@ -216,7 +231,7 @@ document.addEventListener("focusout",e=>{ if(!e.relatedTarget) limparFoco(); });
 window.addEventListener("beforeprint",limparFoco);
 document.addEventListener("keydown",e=>{
   const el=e.target; if(!el.matches||!el.matches("input[data-id]")) return;
-  const ins=[...document.querySelectorAll("input[data-id]")], i=ins.indexOf(el);
+  const ins=[...document.querySelectorAll('input[data-id^="'+el.dataset.id[0]+'"]')], i=ins.indexOf(el);
   let t=null;
   if (e.key==="Enter"||e.key==="ArrowDown") t=ins[i+1]; else if (e.key==="ArrowUp") t=ins[i-1];
   if (t){ e.preventDefault(); t.focus(); t.select&&t.select(); } else if (e.key==="Enter") e.preventDefault();
@@ -226,6 +241,7 @@ $("#bPrev").onclick=()=>{ segunda.setDate(segunda.getDate()-7); carregar(); };
 $("#bNext").onclick=()=>{ segunda.setDate(segunda.getDate()+7); carregar(); };
 $("#bHoje").onclick=()=>{ segunda=segundaDe(new Date()); diaSel=diaInicial(); carregar(); };
 $("#bImp").onclick=()=>window.print();
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".aba"); if(b&&b.dataset.a!==aba){ aba=b.dataset.a; try{sessionStorage.setItem("es_aba",aba)}catch(_){} desenhar(); } });
 
 function xlsxZip(files){
   const te=new TextEncoder(), T=[]; for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0;}
@@ -247,29 +263,29 @@ function xlsxZip(files){
 
 function exportarExcel(){
   const dt=dataDia(diaSel), xe=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  const rows=[]; const S=(r,c,t,s)=>`<c r="${"ABC"[c]}${r}" s="${s}" t="inlineStr"><is><t>${xe(t)}</t></is></c>`;
-  const N=(r,c,v,s)=>`<c r="${"ABC"[c]}${r}" s="${s}"><v>${v}</v></c>`, E=(r,c,s)=>`<c r="${"ABC"[c]}${r}" s="${s}"/>`;
-  rows.push(`<row r="1" ht="26" customHeight="1">${S(1,0,br(dt)+" — "+DIAS[diaSel]+" — ESTOQUE",1)}${E(1,1,1)}${E(1,2,1)}</row>`);
-  rows.push(`<row r="2">${S(2,0,dados._por?"Último lançamento: "+dados._por+(dados._em?" às "+dados._em:""):"",6)}${E(2,1,6)}${E(2,2,6)}</row>`);
-  rows.push(`<row r="3" ht="22" customHeight="1">${S(3,0,"COD.",2)}${S(3,1,"PRODUTO",2)}${S(3,2,"ESTOQUE",2)}</row>`);
-  PRODS.forEach((p,i)=>{ const r=4+i, v=dados["e"+p[0]];
-    rows.push(`<row r="${r}">${N(r,0,p[0],3)}${S(r,1,p[1],4)}${(v===undefined||v==="")?E(r,2,5):N(r,2,num(v),5)}</row>`); });
-  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="8" customWidth="1"/><col min="2" max="2" width="34" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/></cols><sheetData>${rows.join("")}</sheetData><mergeCells count="2"><mergeCell ref="A1:C1"/><mergeCell ref="A2:C2"/></mergeCells><pageMargins left="0.4" right="0.4" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="portrait" fitToHeight="1"/></worksheet>`;
+  const Q=aba==="quebra", [ka,kb]=metaK(); const rows=[]; const S=(r,c,t,s)=>`<c r="${"ABCD"[c]}${r}" s="${s}" t="inlineStr"><is><t>${xe(t)}</t></is></c>`;
+  const N=(r,c,v,s)=>`<c r="${"ABCD"[c]}${r}" s="${s}"><v>${v}</v></c>`, E=(r,c,s)=>`<c r="${"ABCD"[c]}${r}" s="${s}"/>`;
+  rows.push(`<row r="1" ht="26" customHeight="1">${S(1,0,br(dt)+" — "+DIAS[diaSel]+" — "+(Q?"QUEBRA":"ESTOQUE"),1)}${E(1,1,1)}${E(1,2,1)}${Q?E(1,3,1):""}</row>`);
+  rows.push(`<row r="2">${S(2,0,dados[ka]?"Último lançamento: "+dados[ka]+(dados[kb]?" às "+dados[kb]:""):"",6)}${E(2,1,6)}${E(2,2,6)}${Q?E(2,3,6):""}</row>`);
+  rows.push(`<row r="3" ht="22" customHeight="1">${S(3,0,"COD.",2)}${S(3,1,"PRODUTO",2)}${S(3,2,Q?"QUEBRA":"ESTOQUE",2)}${Q?S(3,3,"OBSERVAÇÃO",2):""}</row>`);
+  PRODS.forEach((p,i)=>{ const r=4+i, v=dados[(Q?"q":"e")+p[0]], ob=dados["o"+p[0]];
+    rows.push(`<row r="${r}">${N(r,0,p[0],3)}${S(r,1,p[1],4)}${(v===undefined||v==="")?E(r,2,5):N(r,2,num(v),5)}${Q?((ob===undefined||ob==="")?E(r,3,7):S(r,3,ob,7)):""}</row>`); });
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="8" customWidth="1"/><col min="2" max="2" width="34" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/>${Q?'<col min="4" max="4" width="42" customWidth="1"/>':""}</cols><sheetData>${rows.join("")}</sheetData><mergeCells count="2"><mergeCell ref="A1:${Q?"D":"C"}1"/><mergeCell ref="A2:${Q?"D":"C"}2"/></mergeCells><pageMargins left="0.4" right="0.4" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="portrait" fitToHeight="1"/></worksheet>`;
   const fonts=`<fonts count="3"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font></fonts>`;
   const fills=`<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>`+["0E8F45","0A7238","E8EEF8"].map(x=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${x}"/></patternFill></fill>`).join("")+`</fills>`;
   const bd=`<borders count="2"><border/><border><left style="thin"><color rgb="FFCFDAE8"/></left><right style="thin"><color rgb="FFCFDAE8"/></right><top style="thin"><color rgb="FFCFDAE8"/></top><bottom style="thin"><color rgb="FFCFDAE8"/></bottom></border></borders>`;
   const xf=(nf,fo,fi,al,b=1)=>`<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${b}" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment ${al}/></xf>`;
   const C='horizontal="center" vertical="center"', L='horizontal="left" vertical="center"';
-  const xfs=[`<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>`, xf(0,1,3,L), xf(0,1,2,C), xf(1,2,4,C), xf(0,2,4,L), xf(0,0,0,C), `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" applyAlignment="1"><alignment ${L}/></xf>`];
+  const xfs=[`<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>`, xf(0,1,3,L), xf(0,1,2,C), xf(1,2,4,C), xf(0,2,4,L), xf(0,0,0,C), `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" applyAlignment="1"><alignment ${L}/></xf>`, xf(0,0,0,L)];
   const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${fonts}${fills}${bd}<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join("")}</cellXfs></styleSheet>`;
   const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const blob=xlsxZip([
     ["[Content_Types].xml",H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
     ["_rels/.rels",H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-    ["xl/workbook.xml",H+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Estoque" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ["xl/workbook.xml",H+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+(Q?"Quebra":"Estoque")+'" sheetId="1" r:id="rId1"/></sheets></workbook>'],
     ["xl/_rels/workbook.xml.rels",H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
     ["xl/styles.xml",styles], ["xl/worksheets/sheet1.xml",sheet]]);
-  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="Estoque_"+pad(dt.getDate())+"-"+pad(dt.getMonth()+1)+"-"+dt.getFullYear()+".xlsx";
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=(Q?"Quebra_":"Estoque_")+pad(dt.getDate())+"-"+pad(dt.getMonth()+1)+"-"+dt.getFullYear()+".xlsx";
   document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
 }
 $("#bXls").onclick=exportarExcel;
