@@ -71,6 +71,9 @@
   .aba{height:38px;padding:0 22px;border:1px solid var(--border-default);background:var(--surface-card);color:var(--text-body);border-radius:10px;font:600 14px "Urbanist",sans-serif;cursor:pointer}
   .aba:hover{background:var(--surface-hover)} .aba.on{background:var(--green-600);border-color:var(--green-600);color:#fff}
   .folha.larga{width:min(860px,100%)}
+  .lnkgest{display:block;text-align:center;margin-top:14px;font-size:13px;color:var(--text-brand);cursor:pointer;text-decoration:underline}
+  .totv{font-size:13px;font-weight:700;color:var(--text-brand);margin:0 0 10px}
+  td.cu,td.vl{background:#fff;font-weight:600;font-size:12px;color:var(--text-strong)} td.cu.ant{color:var(--text-muted);font-style:italic;font-weight:500}
   td.in.ob{text-align:left} td.in.ob input{text-align:left;padding:0 8px;font:500 12px "Urbanist",Arial,sans-serif}
   @media screen{
     #app:not([hidden]){display:flex;flex-direction:column;height:100vh}
@@ -99,10 +102,12 @@
     <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE3MC4wIDE5Ni4wIDcxOC4wIDU3OC4wIiB3aWR0aD0iNzE4IiBoZWlnaHQ9IjU3OCI+Cjx0aXRsZT5UYWthYXJhIEhvcnRpZnJ1dGk8L3RpdGxlPgo8ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImciIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjeD0iNTA4LjIiIGN5PSIyODQuNCIgcj0iMzAyLjgiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGMDM2MkIiLz48c3RvcCBvZmZzZXQ9IjAuMjgiIHN0b3AtY29sb3I9IiNENTJBMjAiLz48c3RvcCBvZmZzZXQ9IjAuNjIiIHN0b3AtY29sb3I9IiNBMzFFMTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QzFBMTIiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPGNpcmNsZSBjeD0iNTI5IiBjeT0iNDA5IiByPSIxNzMiIGZpbGw9InVybCgjZykiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4wMCAwLjAwKSBzY2FsZSgxLjAwMDApIiBkPSJNMzE0LjA5LDQ3OC4zNkMzMTUuMzUsNDc4LjE1IDMxNy42MSw0NzcuNzYgMzE5LjEyLDQ3Ny40OUMzMjAuNjQsNDc3LjIyIDMyMi4yOSw0NzcuMDAgMzIyLjc5LDQ3Ny4wMEMzMjMuMzAsNDc3LjAwIDMyNC44NSw0NzYuNzcgMzI2LjI1LDQ3Ni41MEMzMjcuNjUsNDc2LjIzIDMyOS42Nyw0NzYuMDAgMzMwLjc1LDQ3Ni4wMEMzMzEuODMsNDc2LjAwIDMzMy44NSw0NzUuNzcgMzM1LjI1LDQ3NS41MEMzMzYuNjUsNDc1LjIzIDMzOC4yMiw0NzUuMDAgMzM4Ljc1LDQ3NS4wMEMzMzkuMjgsNDc1LjAwIDM0MC44NSw0NzQuNzcgMzQyLjI1LDQ3NC41MEMzNDMuNjUsNDc0LjIzIDM0NS43MSw0NzQuMDAgMzQ2LjgzLDQ3NC4wMEMzNDcuOTYsNDczLjk5IDM0OS42Niw0NzMuODIgMzUwLjYyLDQ3My42MkMzNTEuNTksNDczLjQyIDM1My4zMCw0NzMuMTMgMzU0LjQzLDQ3Mi45OUMzNjIuNDQsNDcyLjAwIDM2OC4xNSw0NjcuODQgMzc5LjAxLDQ1NS4xMkMzODIuNzEsNDUwLjc5IDQwMS45MCw0MzEuNTggNDA0LjEyLDQyOS45OUM0MDQuOTUsNDI5LjQwIDQwNy44OCw0MjYuNzEgNDEwLjYyLDQyNC4wMEM0MTMuMzgsNDIxLjI5IDQxNi4zMCw0MTguNTkgNDE3LjEyLDQxNy45OUM0MTcuOTUsNDE3LjM5IDQxOS41Miw0MTYuMDUgNDIwLjYyLDQxNS4wMEM0MjEuNzMsNDEzLjk1IDQyMy4zMCw0MTIuNjAgNDI0LjEyLDQxMi4wMEM0MjQuOTUsNDExLjM5IDQyNi4zMCw0MTAuMjcgNDI3LjEyLDQwOS41MEM0MjcuOTUsNDA4LjczIDQyOS4zMCw0MDcuNjEgNDMwLjEyLDQwNy4wMEM0MzAuOTUsNDA2LjQwIDQzMi4yNCw0MDUuMzIgNDMzLjAwLDQwNC42MkM0MzMuNzYsNDAzLjkxIDQzNS4xNiw0MDIuNzMgNDM2LjEyLDQwMi4wMEM0MzcuMDksNDAxLjI4IDQzOC4yMSw0MDAuMzcgNDM4LjYyLDM5OS45OUM0MzkuMDQsMzk5LjYyIDQ0MS4wNiwzOTguMDUgNDQzLjEyLDM5Ni41MEM0NDUuMTksMzk0Ljk1IDQ0Ny4yMSwzOTMuMzggNDQ3LjYyLDM5My4wMEM0NDguNzQsMzkxLjk4IDQ1My4zNCwzODguNTMgNDU1LjYyLDM4Ny4wMUM0NTYuNzMsMzg2LjI3IDQ1OC4zMCwzODUuMTQgNDU5LjEyLDM4NC41MEM0NjEuMDEsMzgzLjAyIDQ4My40MywzNjguMDcgNDg2LjEyLDM2Ni40OUM0ODkuMTIsMzY0LjczIDQ5MS45NSwzNjMuMDQgNDkzLjYyLDM2MS45OUM0OTQuNDUsMzYxLjQ4IDQ5Ni41OSwzNjAuMzAgNDk4LjM4LDM1OS4zNkM1MDAuMTYsMzU4LjQzIDUwMi4xMiwzNTcuMzMgNTAyLjczLDM1Ni45MkM1MDQuMjcsMzU1Ljg3IDUyMy4yMSwzNDYuNDEgNTI1LjU3LDM0NS41MEM1MjYuNjUsMzQ1LjA5IDUyOC41MCwzNDQuMzEgNTI5LjcwLDM0My43N0M1MzIuMTYsMzQyLjY2IDUzNS45NSwzNDEuMDMgNTQwLjM4LDMzOS4yMEM1NDYuOTUsMzM2LjQ4IDU2OS40OSwzMjkuMTYgNTc2LjI1LDMyNy41NEM1ODcuODMsMzI0Ljc4IDU5MC40NSwzMjQuMjIgNTkyLjY4LDMyNC4wMEM1OTMuODksMzIzLjg5IDU5NS44MywzMjMuNjIgNTk3LjAwLDMyMy40MEM1OTguMTcsMzIzLjE5IDYwMC41MywzMjIuNzggNjAyLjI1LDMyMi41MEM2MDMuOTcsMzIyLjIxIDYwNi42MSwzMjEuNzYgNjA4LjEyLDMyMS40OUM2MDkuNjQsMzIxLjIyIDYxMS4yNywzMjEuMDAgNjExLjc1LDMyMS4wMEM2MTIuMjMsMzIxLjAwIDYxMy44NiwzMjAuNzggNjE1LjM4LDMyMC41MUM2MTYuODksMzIwLjI0IDYxOS41MywzMTkuNzkgNjIxLjI1LDMxOS41MEM2MjIuOTcsMzE5LjIxIDYyNS42MSwzMTguNzYgNjI3LjEyLDMxOC40OUM2MjguNjQsMzE4LjIyIDYzMC4zMywzMTguMDAgNjMwLjg4LDMxOC4wMEM2MzEuNDIsMzE3Ljk5IDYzMi44OSwzMTcuNzggNjM0LjEyLDMxNy41M0M2MzUuMzYsMzE3LjI3IDYzNi45MCwzMTYuOTggNjM3LjU0LDMxNi44OUM2NDEuOTksMzE2LjI2IDY0MC4wNSwzMTMuMDQgNjM0LjczLDMxMi4yM0M2MzMuNzEsMzEyLjA3IDYzMS43MSwzMTEuNzMgNjMwLjI5LDMxMS40N0M2MjguODYsMzExLjIxIDYyNy4wNCwzMTEuMDAgNjI2LjI0LDMxMS4wMEM2MjUuNDQsMzExLjAwIDYyMy42NSwzMTAuNzcgNjIyLjI1LDMxMC41MEM2MjAuNTgsMzEwLjE3IDYxOC43MCwzMTAuMDAgNjE2Ljc1LDMxMC4wMEM2MTQuODAsMzEwLjAwIDYxMi45MiwzMDkuODMgNjExLjI1LDMwOS41MEM2MDkuMDIsMzA5LjA2IDYwNy43MCwzMDkuMDAgNjAwLjI1LDMwOS4wMEM1OTIuODAsMzA5LjAwIDU5MS40OCwzMDguOTQgNTg5LjI1LDMwOC41MEM1ODYuODAsMzA4LjAyIDU4NS43MCwzMDguMDAgNTU3LjAwLDMwOC4wMEM1MjguMzAsMzA4LjAwIDUyNy4yMCwzMDguMDIgNTI0Ljc1LDMwOC41MEM1MjIuNTYsMzA4LjkzIDUyMS4yMCwzMDkuMDAgNTE0Ljc1LDMwOS4wMEM1MDguMzAsMzA5LjAwIDUwNi45NCwzMDkuMDcgNTA0Ljc1LDMwOS41MEM1MDMuMDgsMzA5LjgzIDUwMS4yMCwzMTAuMDAgNDk5LjI1LDMxMC4wMEM0OTcuMzAsMzEwLjAwIDQ5NS40MiwzMTAuMTcgNDkzLjc1LDMxMC41MEM0OTEuOTUsMzEwLjg1IDQ5MC4yMCwzMTEuMDAgNDg3Ljc1LDMxMS4wMEM0ODUuMzAsMzExLjAwIDQ4My41NSwzMTEuMTUgNDgxLjc1LDMxMS41MEM0ODAuMjYsMzExLjc5IDQ3OC4yMCwzMTIuMDAgNDc2Ljc1LDMxMi4wMEM0NzUuMzAsMzEyLjAwIDQ3My4yNCwzMTIuMjEgNDcxLjc1LDMxMi41MEM0NzAuMzUsMzEyLjc3IDQ2OC41NSwzMTMuMDAgNDY3Ljc1LDMxMy4wMEM0NjYuOTUsMzEzLjAwIDQ2NS4xNSwzMTMuMjMgNDYzLjc1LDMxMy41MEM0NjIuMzUsMzEzLjc3IDQ2MC41NSwzMTQuMDAgNDU5Ljc1LDMxNC4wMEM0NTguOTUsMzE0LjAwIDQ1Ny4xNSwzMTQuMjMgNDU1Ljc1LDMxNC41MEM0NTQuMzUsMzE0Ljc3IDQ1Mi43OCwzMTUuMDAgNDUyLjI1LDMxNS4wMEM0NTEuNzIsMzE1LjAwIDQ1MC4xNSwzMTUuMjMgNDQ4Ljc1LDMxNS41MEM0NDcuMzUsMzE1Ljc3IDQ0NS43OCwzMTYuMDAgNDQ1LjI1LDMxNi4wMEM0NDQuNzIsMzE2LjAwIDQ0My4xNSwzMTYuMjMgNDQxLjc1LDMxNi41MEM0NDAuMzUsMzE2Ljc3IDQzOC44MCwzMTcuMDAgNDM4LjI5LDMxNy4wMEM0MzcuNzksMzE3LjAwIDQzNS4wMSwzMTcuNDQgNDMyLjEyLDMxNy45OUM0MjkuMjQsMzE4LjU0IDQyNS40NywzMTkuMjIgNDIzLjc1LDMxOS41MEM0MjIuMDMsMzE5Ljc5IDQxOC4xNSwzMjAuNDcgNDE1LjEyLDMyMS4wMkM0MTIuMTAsMzIxLjU3IDQwOC4zMywzMjIuMjUgNDA2Ljc1LDMyMi41NEM0MDQuMDgsMzIzLjAxIDQwMC45MSwzMjMuNzAgMzkxLjM4LDMyNS44OUMzODkuMzEsMzI2LjM2IDM4NS42MCwzMjcuMTQgMzgzLjEzLDMyNy42M0MzODAuNjYsMzI4LjExIDM3Ny43OSwzMjguNzggMzc2Ljc0LDMyOS4xMUMzNzUuNjksMzI5LjQ0IDM3My44OSwzMjkuODQgMzcyLjczLDMzMC4wMEMzNzAuNTcsMzMwLjMwIDM1My43NiwzMzQuNDAgMzUxLjc1LDMzNS4xMkMzNTEuMTMsMzM1LjM1IDM0OC44MiwzMzUuOTcgMzQ2LjYyLDMzNi41MkMzNDQuNDMsMzM3LjA2IDM0MS43OCwzMzcuNzggMzQwLjc1LDMzOC4xMkMzMzkuNzIsMzM4LjQ2IDMzOC4xNCwzMzguOTEgMzM3LjI1LDMzOS4xMUMzMzYuMzYsMzM5LjMyIDMzNC45NSwzMzkuNzIgMzM0LjEyLDM0MC4wMEMzMzMuMzAsMzQwLjI5IDMzMC42MCwzNDEuMDMgMzI4LjEyLDM0MS42NEMzMTkuNzYsMzQzLjcyIDMxNC43NCwzNDcuMTYgMzE3LjkyLDM0OC42NEMzMTkuMDIsMzQ5LjE2IDMzMi4zNiwzNDkuMDYgMzM1LjE1LDM0OC41MkMzMzYuNzMsMzQ4LjIxIDMzOC43OSwzNDguMDAgMzQwLjI2LDM0OC4wMEMzNDEuNzAsMzQ4LjAwIDM0My43NiwzNDcuNzkgMzQ1LjI1LDM0Ny41MEMzNDYuOTIsMzQ3LjE3IDM0OC44MCwzNDcuMDAgMzUwLjc1LDM0Ny4wMEMzNTIuNzAsMzQ3LjAwIDM1NC41OCwzNDYuODMgMzU2LjI1LDM0Ni41MEMzNTcuOTIsMzQ2LjE3IDM1OS44MCwzNDYuMDAgMzYxLjc1LDM0Ni4wMEMzNjMuNzAsMzQ2LjAwIDM2NS41OCwzNDUuODMgMzY3LjI1LDM0NS41MEMzNjguNjUsMzQ1LjIyIDM3MC40NSwzNDUuMDAgMzcxLjI1LDM0NS4wMEMzNzIuMDUsMzQ1LjAwIDM3My44NSwzNDQuNzcgMzc1LjI1LDM0NC41MEMzNzcuNDYsMzQ0LjA2IDM3OC44MCwzNDQuMDAgMzg1Ljc1LDM0NC4wMEMzOTIuNzAsMzQ0LjAwIDM5NC4wNCwzNDMuOTQgMzk2LjI1LDM0My41MEMzOTkuMTgsMzQyLjkyIDQ0Mi41NywzNDIuNzEgNDQ0LjU2LDM0My4yNkM0NDcuMTgsMzQzLjk5IDQ0Ni43MCwzNDUuNDEgNDQyLjcwLDM0OC42N0M0NDEuMDUsMzUwLjAyIDQzOC45OCwzNTEuNzIgNDM4LjEwLDM1Mi40NUM0MzcuMjIsMzUzLjE3IDQzMy45NCwzNTUuNjkgNDMwLjgxLDM1OC4wNEM0MjcuNjgsMzYwLjM4IDQyNC43OSwzNjIuNjIgNDI0LjM4LDM2My4wMEM0MjMuOTYsMzYzLjM4IDQyMS45NSwzNjQuOTUgNDE5LjkwLDM2Ni41MEM0MTcuODUsMzY4LjA0IDQxNS40NywzNjkuODggNDE0LjYxLDM3MC41OUM0MTIuMTUsMzcyLjYyIDQwOS43OCwzNzQuNTEgNDA3Ljg4LDM3NS45N0M0MDYuOTIsMzc2LjcxIDQwNS4yOCwzNzguMTMgNDA0LjI1LDM3OS4xMkM0MDMuMjIsMzgwLjEwIDQwMS43MCwzODEuNDAgNDAwLjg4LDM4Mi4wMEM0MDAuMDUsMzgyLjU5IDM5OC4wOCwzODQuMzQgMzk2LjUwLDM4NS44OEMzOTQuOTIsMzg3LjQyIDM5Mi44NCwzODkuMjggMzkxLjg4LDM5MC4wMUMzOTAuOTEsMzkwLjc1IDM4Ni4wNywzOTUuMzEgMzgxLjEyLDQwMC4xNUMzNzYuMTgsNDA0Ljk5IDM3MC45NCw0MDkuOTYgMzY5LjUwLDQxMS4yMEMzNjUuOTQsNDE0LjI1IDMzOC4wMyw0NDIuMzEgMzM2Ljk5LDQ0My44OEMzMzYuNTQsNDQ0LjU2IDMzMy4wMCw0NDguMzMgMzI5LjEyLDQ1Mi4yNUMzMjUuMjUsNDU2LjE3IDMyMS41OSw0NjAuMDUgMzIwLjk5LDQ2MC44OEMzMjAuMzksNDYxLjcwIDMxOS4wNSw0NjMuMjcgMzE4LjAwLDQ2NC4zOEMzMTYuOTYsNDY1LjQ4IDMxNS43OCw0NjYuODIgMzE1LjM3LDQ2Ny4zOEMzMTQuOTcsNDY3LjkzIDMxMy45MCw0NjkuMjcgMzEyLjk4LDQ3MC4zOEMzMDcuNTAsNDc2Ljk2IDMwNy44NCw0NzkuNDIgMzE0LjA5LDQ3OC4zNloiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzQxM0U4QiIgc3Ryb2tlLXdpZHRoPSIyLjYwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMjIuNCA2OTUgMjM1LjE2IDYzMS40N0gyMTBMMjEzLjc0IDYxMy4xSDI4Ny4xTDI4My4zNiA2MzEuNDdIMjU4LjMyTDI0NS41NyA2OTVaTTI3NS4wMyA2OTUgMzI3LjU3IDYxMy4xSDM1MC4zOEwzNzAuMTUgNjk1SDM0Ny4xTDMzMi40OCA2MjQuMUgzNDEuNjFMMjk5LjQ5IDY5NVpNMjk3Ljk2IDY3OS4wOSAzMDcuMzIgNjYyLjAxSDM0Ny4zNEwzNDkuOTEgNjc5LjA5Wk00MDYuNzUgNjc3LjIyIDQxMC4xNSA2NTAuNzcgNDUxLjggNjEzLjFINDc5LjA2TDQzNi4zNiA2NTEuMjRMNDIwLjkxIDY2NC40NlpNMzgyLjMgNjk1IDM5OC42OCA2MTMuMUg0MjEuNUw0MDUuMTIgNjk1Wk00MzguNTggNjk1IDQxNi45MyA2NjEuMTkgNDMzLjc4IDY0NS42MyA0NjQuNDQgNjk1Wk00NjUuOTQgNjk1IDUxOC40NyA2MTMuMUg1NDEuMjlMNTYxLjA2IDY5NUg1MzguMDFMNTIzLjM4IDYyNC4xSDUzMi41MUw0OTAuMzkgNjk1Wk00ODguODcgNjc5LjA5IDQ5OC4yMyA2NjIuMDFINTM4LjI0TDU0MC44MiA2NzkuMDlaTTU2My4zOCA2OTUgNjE1LjkxIDYxMy4xSDYzOC43M0w2NTguNSA2OTVINjM1LjQ1TDYyMC44MyA2MjQuMUg2MjkuOTVMNTg3LjgzIDY5NVpNNTg2LjMxIDY3OS4wOSA1OTUuNjcgNjYyLjAxSDYzNS42OEw2MzguMjYgNjc5LjA5Wk02NzAuNjUgNjk1IDY4Ny4wMyA2MTMuMUg3MjIuMDFRNzM3LjgxIDYxMy4xIDc0Ni40MSA2MjBRNzU1IDYyNi45MSA3NTUgNjM5LjE5UTc1NSA2NDkuNDkgNzUwLjAzIDY1Ny4xNVE3NDUuMDYgNjY0LjgxIDczNS45MyA2NjkuMDNRNzI2LjgxIDY3My4yNCA3MTQuNDEgNjczLjI0SDY4Ny44NUw3MDAuMTMgNjYzLjI5TDY5My44MSA2OTVaTTcyMi4wMSA2OTUgNzA1LjI4IDY2NS4xNkg3MjkuMjZMNzQ2LjIzIDY5NVpNNjk5LjU1IDY2NS45OCA2OTEuNDcgNjU1LjM0SDcxNS40NlE3MjMuMTggNjU1LjM0IDcyNy4zOSA2NTEuNzFRNzMxLjYgNjQ4LjA4IDczMS42IDY0MS40MVE3MzEuNiA2MzYuMjcgNzI4LjIxIDYzMy44MVE3MjQuODIgNjMxLjM1IDcxOC43MyA2MzEuMzVINjk2LjM5TDcwOC43OSA2MjAuMzVaTTc1Mi44OCA2OTUgODA1LjQxIDYxMy4xSDgyOC4yM0w4NDggNjk1SDgyNC45NUw4MTAuMzMgNjI0LjFIODE5LjQ1TDc3Ny4zMyA2OTVaTTc3NS44MSA2NzkuMDkgNzg1LjE3IDY2Mi4wMUg4MjUuMTlMODI3Ljc2IDY3OS4wOVoiIGZpbGw9IiM0MTNFOEIiLz4KPHBhdGggZD0iTTIyNi42OSA3MDkuOEgyMjkuMjlMMjI1LjY1IDcyOEgyMjMuMDVaTTIxMi42IDcyOEgyMTBMMjEzLjY0IDcwOS44SDIxNi4yNFpNMjI0LjkyIDcxOS44OUgyMTRMMjE0LjQ1IDcxNy42M0gyMjUuMzdaTTI1OC4zMSA3MjguMjFRMjU1LjYxIDcyOC4yMSAyNTMuNjggNzI3LjI1UTI1MS43NiA3MjYuMjggMjUwLjc2IDcyNC41NlEyNDkuNzYgNzIyLjgzIDI0OS43NiA3MjAuNTRRMjQ5Ljc2IDcxOC4yOCAyNTAuNTQgNzE2LjI5UTI1MS4zMiA3MTQuMyAyNTIuNzcgNzEyLjc5UTI1NC4yMyA3MTEuMjggMjU2LjI2IDcxMC40NFEyNTguMjkgNzA5LjU5IDI2MC44MSA3MDkuNTlRMjYzLjU0IDcwOS41OSAyNjUuNDYgNzEwLjU1UTI2Ny4zOSA3MTEuNTIgMjY4LjM5IDcxMy4yNVEyNjkuMzkgNzE0Ljk3IDI2OS4zOSA3MTcuMjZRMjY5LjM5IDcxOS41MiAyNjguNjEgNzIxLjUxUTI2Ny44MyA3MjMuNSAyNjYuMzcgNzI1LjAxUTI2NC45MiA3MjYuNTIgMjYyLjg4IDcyNy4zNlEyNjAuODMgNzI4LjIxIDI1OC4zMSA3MjguMjFaTTI1OC41NSA3MjUuODlRMjYwLjQyIDcyNS44OSAyNjEuOTUgNzI1LjIzUTI2My40OSA3MjQuNTcgMjY0LjU1IDcyMy4zOFEyNjUuNjIgNzIyLjIgMjY2LjE5IDcyMC42N1EyNjYuNzYgNzE5LjEzIDI2Ni43NiA3MTcuNDJRMjY2Ljc2IDcxNS43OCAyNjYuMDYgNzE0LjU0UTI2NS4zNiA3MTMuMzEgMjYzLjk4IDcxMi42MVEyNjIuNiA3MTEuOTEgMjYwLjYgNzExLjkxUTI1OC43IDcxMS45MSAyNTcuMTggNzEyLjU3UTI1NS42NiA3MTMuMjMgMjU0LjU4IDcxNC40MVEyNTMuNSA3MTUuNiAyNTIuOTMgNzE3LjEzUTI1Mi4zNiA3MTguNjcgMjUyLjM2IDcyMC4zOFEyNTIuMzYgNzIyLjAyIDI1My4wNyA3MjMuMjVRMjUzLjc5IDcyNC40OSAyNTUuMTUgNzI1LjE5UTI1Ni41MiA3MjUuODkgMjU4LjU1IDcyNS44OVpNMjg5LjgzIDcyOCAyOTMuNDcgNzA5LjhIMzAwLjI1UTMwMy40NSA3MDkuOCAzMDUuMjEgNzExLjJRMzA2Ljk2IDcxMi42MSAzMDYuOTYgNzE1LjEzUTMwNi45NiA3MTcuNDIgMzA1Ljk0IDcxOS4wNlEzMDQuOTEgNzIwLjY5IDMwMi45OCA3MjEuNTdRMzAxLjA2IDcyMi40NCAyOTguNDEgNzIyLjQ0SDI5Mi40NUwyOTMuNzggNzIxLjI0TDI5Mi40NSA3MjhaTTMwMi4wNyA3MjggMjk4LjMzIDcyMS40SDMwMS4xMUwzMDQuODMgNzI4Wk0yOTMuNzMgNzIxLjUzIDI5Mi44NCA3MjAuMjNIMjk4LjQ5UTMwMS4yNyA3MjAuMjMgMzAyLjgxIDcxOC45OVEzMDQuMzYgNzE3Ljc2IDMwNC4zNiA3MTUuMzZRMzA0LjM2IDcxMy43MyAzMDMuMjQgNzEyLjg5UTMwMi4xMyA3MTIuMDYgMzAwLjAyIDcxMi4wNkgyOTQuNTZMMjk1Ljg5IDcxMC43NFpNMzMwLjc4IDcyOCAzMzMuOTUgNzEyLjA2SDMyNy43NEwzMjguMTggNzA5LjhIMzQzLjI0TDM0Mi43NyA3MTIuMDZIMzM2LjU1TDMzMy4zNiA3MjhaTTM2MC44NyA3MjggMzY0LjUxIDcwOS44SDM2Ny4xMUwzNjMuNDcgNzI4Wk0zOTEuNjYgNzE4LjQxSDQwMS4wMkw0MDAuNTcgNzIwLjY0SDM5MS4xOVpNMzg5Ljk3IDcyOEgzODcuMzdMMzkxLjAxIDcwOS44SDQwMy44NUw0MDMuNDEgNzEyLjA2SDM5My4xNFpNNDIyLjMxIDcyOCA0MjUuOTUgNzA5LjhINDMyLjc0UTQzNS45NCA3MDkuOCA0MzcuNjkgNzExLjJRNDM5LjQ1IDcxMi42MSA0MzkuNDUgNzE1LjEzUTQzOS40NSA3MTcuNDIgNDM4LjQyIDcxOS4wNlE0MzcuMzkgNzIwLjY5IDQzNS40NyA3MjEuNTdRNDMzLjU1IDcyMi40NCA0MzAuODkgNzIyLjQ0SDQyNC45NEw0MjYuMjcgNzIxLjI0TDQyNC45NCA3MjhaTTQzNC41NiA3MjggNDMwLjgyIDcyMS40SDQzMy42TDQzNy4zMiA3MjhaTTQyNi4yMSA3MjEuNTMgNDI1LjMzIDcyMC4yM0g0MzAuOTdRNDMzLjc1IDcyMC4yMyA0MzUuMyA3MTguOTlRNDM2Ljg1IDcxNy43NiA0MzYuODUgNzE1LjM2UTQzNi44NSA3MTMuNzMgNDM1LjczIDcxMi44OVE0MzQuNjEgNzEyLjA2IDQzMi41MSA3MTIuMDZINDI3LjA1TDQyOC4zNyA3MTAuNzRaTTQ2Ny40IDcyOC4yMVE0NjQuOTEgNzI4LjIxIDQ2My4yNSA3MjcuMjJRNDYxLjYgNzI2LjIzIDQ2MC45NSA3MjQuNDJRNDYwLjMgNzIyLjYyIDQ2MC44IDcyMC4xNUw0NjIuODUgNzA5LjhINDY1LjQzTDQ2My4zNyA3MjAuMTJRNDYyLjggNzIyLjk4IDQ2My45NCA3MjQuNDRRNDY1LjA5IDcyNS44OSA0NjcuNjYgNzI1Ljg5UTQ3MC4wOCA3MjUuODkgNDcxLjU2IDcyNC41UTQ3My4wNCA3MjMuMTEgNDczLjYyIDcyMC4xTDQ3NS43IDcwOS44SDQ3OC4yMkw0NzYuMTQgNzIwLjI4UTQ3NS4zMyA3MjQuMjYgNDczLjE1IDcyNi4yM1E0NzAuOTYgNzI4LjIxIDQ2Ny40IDcyOC4yMVpNNTAxLjY3IDcyOCA1MDQuODUgNzEyLjA2SDQ5OC42M0w0OTkuMDcgNzA5LjhINTE0LjEzTDUxMy42NiA3MTIuMDZINTA3LjQ1TDUwNC4yNSA3MjhaTTUzMS43NiA3MjggNTM1LjQgNzA5LjhINTM4TDUzNC4zNiA3MjhaIiBmaWxsPSIjMkJEOTAwIi8+Cjwvc3ZnPg==" alt="Takaara">
     <div class="eyebrow">Estoque</div>
     <h1>Acesso restrito</h1>
+    <div id="grpUsr" hidden><label for="usr">Usuário</label><input type="email" id="usr" placeholder="Digite o e-mail" autocomplete="username"></div>
     <label for="senha">Senha</label>
     <div class="campo"><input type="password" id="senha" placeholder="Digite a senha" autocomplete="current-password" autofocus><button type="button" class="olho" id="olho" aria-label="Mostrar senha"><svg width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6675" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><line class="risco" x1="3" y1="3" x2="21" y2="21" style="display:none"/></svg></button></div>
     <div class="err" id="err"></div>
     <button type="submit">Entrar</button>
+    <a class="lnkgest" id="lnkGest">Acesso gerência (e-mail)</a>
   </form>
 </div>
 
@@ -125,7 +130,7 @@
     <div class="folha" id="folha"><div id="conteudo"></div></div>
     <div class="rodape">
       <span id="rtxt">Digite a quantidade em estoque de cada produto. Tudo salva sozinho. Produto sem contagem fica em branco; se não tem nada, digite 0.</span>
-      &nbsp;·&nbsp;versão 01/12-B<span id="spSenha">&nbsp;·&nbsp;<a id="lnkSenha">Gerar código de nova senha</a></span>
+      &nbsp;·&nbsp;versão 03/12-A<span id="spSenha">&nbsp;·&nbsp;<a id="lnkSenha">Gerar código de nova senha</a></span>
     </div>
   </div>
 </div>
@@ -135,8 +140,11 @@
 const USUARIOS = [{"nome": "Responsável", "tipo": "admin", "h": "7ac5a0f5d03a818853f0d3d1387a7e2d189b39106109e99460c55c941e3e54cd"}, {"nome": "Carlos", "tipo": "func", "h": "11c4fdd906371932e479f04b39c31c067ffde5d55f022b36ea3a9824cc629b69"}, {"nome": "Janivaldo", "tipo": "func", "h": "2db72e38ccbc64677cbfc32b9c009a1a0d52a5e9abc17b8974098c0b45f13db7"}];
 let ROLE = null;
 const DB_URL = "https://planilha-takaara-default-rtdb.firebaseio.com";
+const FB_KEY = "AIzaSyDRXb6MVq3uS5_8xS-y15kLr_2B5CJeAwY";   // chave pública do app web (não é segredo)
+const GERENCIA = {"administrativo@takaara.com.br":"David"};   // e-mails com acesso ao custo
+let TOKEN=null, TOKEN_EXP=0, REFRESH=null, EMAIL_ADM="", CUSTO={}, CUSTO_DIA="", CUSTO_ERR=false, CUSTO_T=0;
 /* ========================================================== */
-const PRODS = [[1, "AB. BRASIL"], [4, "AB. CABOTIÃ"], [7, "AB. ITÁLIA"], [5, "AB. MORANGA"], [6, "AB. PAULISTA SECA"], [2, "AB. PAULISTA VERDE"], [79, "ACELGA"], [22, "MANDIOCA"], [150, "ALHO-PORÓ"], [9, "BATATA DOCE ROXA"], [11, "BERINJELA"], [57, "BETERRABA A"], [10, "BETERRABA AA"], [56, "BETERRABA AAA"], [137, "BETERRABA G"], [865, "BETERRABA MÉDIA"], [146, "BRÓCOLIS NINJA"], [12, "CARÁ"], [110, "CEBOLA CX 3"], [37, "CEBOLA CX 4"], [24, "MAXIXE"], [34, "CEBOLA ROXA"], [179, "CENOURA A"], [136, "CENOURA AA"], [178, "CENOURA AAA"], [104, "CENOURA AA PARDA"], [90, "CENOURA G"], [165, "CENOURA TOCO"], [15, "CHUCHU"], [29, "COUVE-FLOR EMBALADA"], [19, "GENGIBRE"], [20, "INHAME"], [21, "JILÓ"], [173, "LIMÃO"], [159, "MANDIOQUINHA"], [115, "MANDIOCA PCT"], [25, "PEP. CAIPIRA"], [27, "PEP. CONSERVA / JAPONÊS"], [32, "PIMENTA AMERICANA"], [30, "PIMENTA ARDIDA"], [189, "PIMENTA DE CHEIRO"], [31, "PIMENTA CAMBUCI"], [35, "PIMENTÃO AMARELO"], [194, "PIMENTÃO VERDE"], [36, "PIMENTÃO VERMELHO"], [38, "QUIABO"], [40, "REPOLHO ROXO CX"], [39, "REPOLHO VERDE CX"], [77, "SALSÃO"], [33, "TOM. CEREJA 180G BDJS"], [186, "TOM. CEREJA KG"], [46, "TOM. ITALIANO 1ª (AA)"], [13, "TOM. ITALIANO 1ª 18KG"], [3, "TOM. ITALIANO 2ª (A)"], [42, "TOM. LONGA VIDA 1ª (AA)"], [152, "TOM. MÉDIO"], [47, "VAGEM"], [75, "RABANETE"]];   // [código, produto]
+const PRODS = [[1, "AB. BRASIL"], [4, "AB. CABOTIÃ"], [7, "AB. ITÁLIA"], [5, "AB. MORANGA"], [6, "AB. PAULISTA SECA"], [2, "AB. PAULISTA VERDE"], [79, "ACELGA"], [22, "MANDIOCA"], [150, "ALHO-PORÓ"], [9, "BATATA DOCE ROXA"], [11, "BERINJELA"], [57, "BETERRABA A"], [10, "BETERRABA AA"], [56, "BETERRABA AAA"], [137, "BETERRABA G"], [865, "BETERRABA MÉDIA"], [146, "BRÓCOLIS NINJA"], [12, "CARÁ"], [110, "CEBOLA CX 3"], [37, "CEBOLA CX 4"], [24, "MAXIXE"], [34, "CEBOLA ROXA"], [179, "CENOURA A"], [136, "CENOURA AA"], [178, "CENOURA AAA"], [104, "CENOURA AA PARDA"], [90, "CENOURA G"], [165, "CENOURA TOCO"], [15, "CHUCHU"], [29, "COUVE-FLOR EMBALADA"], [19, "GENGIBRE"], [20, "INHAME"], [21, "JILÓ"], [173, "LIMÃO"], [159, "MANDIOQUINHA"], [115, "MANDIOCA PCT"], [25, "PEP. CAIPIRA"], [27, "PEP. CONSERVA / JAPONÊS"], [32, "PIMENTA AMERICANA"], [30, "PIMENTA ARDIDA"], [31, "PIMENTA CAMBUCI"], [35, "PIMENTÃO AMARELO"], [194, "PIMENTÃO VERDE"], [36, "PIMENTÃO VERMELHO"], [38, "QUIABO"], [40, "REPOLHO ROXO CX"], [39, "REPOLHO VERDE CX"], [77, "SALSÃO"], [33, "TOM. CEREJA 180G BDJS"], [186, "TOM. CEREJA KG"], [46, "TOM. ITALIANO 1ª (AA)"], [13, "TOM. ITALIANO 1ª 18KG"], [3, "TOM. ITALIANO 2ª (A)"], [42, "TOM. LONGA VIDA 1ª (AA)"], [152, "TOM. MÉDIO"], [47, "VAGEM"], [75, "RABANETE"]];   // [código, produto]
 PRODS.sort((a,b)=>a[1].localeCompare(b[1],"pt-BR",{numeric:true,sensitivity:"base"}));
 const DIAS = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
 const $ = s => document.querySelector(s);
@@ -194,7 +202,7 @@ async function atualizar(){
       const v = r[id]===undefined?"":String(r[id]); if (el.value!==v) el.value=v;
     });
     for (const k of Object.keys(dados)) if (r[k]===undefined && !pend.has(k)) delete dados[k];
-    Object.assign(dados,r); lsSet("es_"+dia,dados); mostrarPor();
+    Object.assign(dados,r); lsSet("es_"+dia,dados); mostrarPor(); pintaCusto(); if(ROLE.custo && aba==="estoque" && (CUSTO_ERR||Date.now()-CUSTO_T>300000)) carregaCusto();
     setStatus("Sincronizado ✓ "+new Date().toLocaleTimeString("pt-BR").slice(0,5));
   }catch(e){ setStatus("Sem conexão"); }
 }
@@ -203,27 +211,29 @@ function desenhar(){
   const a=dataDia(0), z=dataDia(5);
   $("#semana").textContent = "Semana "+pad(a.getDate())+"/"+pad(a.getMonth()+1)+" a "+pad(z.getDate())+"/"+pad(z.getMonth()+1);
   const dt=dataDia(diaSel);
-  const Q=aba==="quebra";
-  $("#folha").classList.toggle("larga",Q);
+  const Q=aba==="quebra", K=!Q&&!!(ROLE&&ROLE.custo);
+  $("#folha").classList.toggle("larga",Q||K);
   document.querySelectorAll(".aba").forEach(b=>b.classList.toggle("on",b.dataset.a===aba));
   $("#rtxt").textContent = Q ? "Digite a quantidade quebrada de cada produto e, se quiser, uma observação. Tudo salva sozinho. Produto sem quebra fica em branco." : "Digite a quantidade em estoque de cada produto. Tudo salva sozinho. Produto sem contagem fica em branco; se não tem nada, digite 0.";
-  let h=`<div class="titulo">${br(dt)} — ${DIAS[diaSel]} — ${Q?"QUEBRA":"ESTOQUE"} — UNIÃO DISTRIBUIDORA | TAKAARA</div><div class="por" id="por"></div>`;
+  let h=`<div class="titulo">${br(dt)} — ${DIAS[diaSel]} — ${Q?"QUEBRA":"ESTOQUE"} — UNIÃO DISTRIBUIDORA | TAKAARA</div><div class="por" id="por"></div>${K?'<div class="totv" id="totv"></div>':""}`;
   h+= Q ? '<table><colgroup><col style="width:10%"><col style="width:34%"><col style="width:16%"><col style="width:40%"></colgroup><tr><th>COD.</th><th>PRODUTO</th><th>QUEBRA</th><th>OBSERVAÇÃO</th></tr>'
-        : '<table><colgroup><col style="width:14%"><col style="width:56%"><col style="width:30%"></colgroup><tr><th>COD.</th><th>PRODUTO</th><th>ESTOQUE</th></tr>';
+        : (K ? '<table><colgroup><col style="width:10%"><col style="width:36%"><col style="width:14%"><col style="width:20%"><col style="width:20%"></colgroup><tr><th>COD.</th><th>PRODUTO</th><th>ESTOQUE</th><th>CUSTO MÉDIO</th><th>VALOR (R$)</th></tr>'
+             : '<table><colgroup><col style="width:14%"><col style="width:56%"><col style="width:30%"></colgroup><tr><th>COD.</th><th>PRODUTO</th><th>ESTOQUE</th></tr>');
   PRODS.forEach((p,r)=>{ h+= Q
     ? `<tr class="${r%2?"":"z"}"><td class="cod">${p[0]}</td><td class="pn" title="${esc(p[1])}">${esc(p[1])}</td><td class="in"><input inputmode="decimal" data-id="q${p[0]}" autocomplete="off"></td><td class="in ob"><input type="text" maxlength="120" data-id="o${p[0]}" autocomplete="off"></td></tr>`
-    : `<tr class="${r%2?"":"z"}"><td class="cod">${p[0]}</td><td class="pn" title="${esc(p[1])}">${esc(p[1])}</td><td class="in"><input inputmode="decimal" data-id="e${p[0]}" autocomplete="off"></td></tr>`; });
+    : `<tr class="${r%2?"":"z"}"><td class="cod">${p[0]}</td><td class="pn" title="${esc(p[1])}">${esc(p[1])}</td><td class="in"><input inputmode="decimal" data-id="e${p[0]}" autocomplete="off"></td>${K?`<td class="cu" id="cu${p[0]}"></td><td class="vl" id="vl${p[0]}"></td>`:""}</tr>`; });
   h+='</table>';
   $("#conteudo").innerHTML=h;
   document.querySelectorAll("input[data-id]").forEach(el=>{ el.value = dados[el.dataset.id] ?? ""; });
   mostrarPor();
+  if (K && CUSTO_DIA!==iso(dataDia(diaSel))) carregaCusto(); else pintaCusto();
 }
 document.addEventListener("input",e=>{
   const el=e.target; if(!(el.dataset&&el.dataset.id&&el.tagName==="INPUT")) return;
   const id=el.dataset.id, v=el.value;
   if (v==="") delete dados[id]; else dados[id]=v;
   const [ka,kb]=metaK(); dados[ka] = ROLE.nome; dados[kb] = new Date().toLocaleTimeString("pt-BR").slice(0,5); mostrarPor();
-  salvar(id,v); enviar(ka,dados[ka]); enviar(kb,dados[kb]);
+  salvar(id,v); enviar(ka,dados[ka]); enviar(kb,dados[kb]); pintaCusto();
 });
 function limparFoco(){ document.querySelectorAll("tr.foco").forEach(x=>x.classList.remove("foco")); }
 document.addEventListener("focusin",e=>{ limparFoco(); if(e.target.matches&&e.target.matches("input[data-id]")) e.target.closest("tr").classList.add("foco"); });
@@ -263,20 +273,21 @@ function xlsxZip(files){
 
 function exportarExcel(){
   const dt=dataDia(diaSel), xe=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  const Q=aba==="quebra", [ka,kb]=metaK(); const rows=[]; const S=(r,c,t,s)=>`<c r="${"ABCD"[c]}${r}" s="${s}" t="inlineStr"><is><t>${xe(t)}</t></is></c>`;
-  const N=(r,c,v,s)=>`<c r="${"ABCD"[c]}${r}" s="${s}"><v>${v}</v></c>`, E=(r,c,s)=>`<c r="${"ABCD"[c]}${r}" s="${s}"/>`;
-  rows.push(`<row r="1" ht="26" customHeight="1">${S(1,0,br(dt)+" — "+DIAS[diaSel]+" — "+(Q?"QUEBRA":"ESTOQUE"),1)}${E(1,1,1)}${E(1,2,1)}${Q?E(1,3,1):""}</row>`);
-  rows.push(`<row r="2">${S(2,0,dados[ka]?"Último lançamento: "+dados[ka]+(dados[kb]?" às "+dados[kb]:""):"",6)}${E(2,1,6)}${E(2,2,6)}${Q?E(2,3,6):""}</row>`);
-  rows.push(`<row r="3" ht="22" customHeight="1">${S(3,0,"COD.",2)}${S(3,1,"PRODUTO",2)}${S(3,2,Q?"QUEBRA":"ESTOQUE",2)}${Q?S(3,3,"OBSERVAÇÃO",2):""}</row>`);
+  const Q=aba==="quebra", K=!Q&&!!(ROLE&&ROLE.custo), [ka,kb]=metaK(); const rows=[]; const S=(r,c,t,s)=>`<c r="${"ABCDE"[c]}${r}" s="${s}" t="inlineStr"><is><t>${xe(t)}</t></is></c>`;
+  const N=(r,c,v,s)=>`<c r="${"ABCDE"[c]}${r}" s="${s}"><v>${v}</v></c>`, E=(r,c,s)=>`<c r="${"ABCDE"[c]}${r}" s="${s}"/>`;
+  rows.push(`<row r="1" ht="26" customHeight="1">${S(1,0,br(dt)+" — "+DIAS[diaSel]+" — "+(Q?"QUEBRA":"ESTOQUE"),1)}${E(1,1,1)}${E(1,2,1)}${(Q||K)?E(1,3,1):""}${K?E(1,4,1):""}</row>`);
+  rows.push(`<row r="2">${S(2,0,dados[ka]?"Último lançamento: "+dados[ka]+(dados[kb]?" às "+dados[kb]:""):"",6)}${E(2,1,6)}${E(2,2,6)}${(Q||K)?E(2,3,6):""}${K?E(2,4,6):""}</row>`);
+  rows.push(`<row r="3" ht="22" customHeight="1">${S(3,0,"COD.",2)}${S(3,1,"PRODUTO",2)}${S(3,2,Q?"QUEBRA":"ESTOQUE",2)}${Q?S(3,3,"OBSERVAÇÃO",2):""}${K?S(3,3,"CUSTO MÉDIO (R$)",2)+S(3,4,"VALOR (R$)",2):""}</row>`);
   PRODS.forEach((p,i)=>{ const r=4+i, v=dados[(Q?"q":"e")+p[0]], ob=dados["o"+p[0]];
-    rows.push(`<row r="${r}">${N(r,0,p[0],3)}${S(r,1,p[1],4)}${(v===undefined||v==="")?E(r,2,5):N(r,2,num(v),5)}${Q?((ob===undefined||ob==="")?E(r,3,7):S(r,3,ob,7)):""}</row>`); });
-  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="8" customWidth="1"/><col min="2" max="2" width="34" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/>${Q?'<col min="4" max="4" width="42" customWidth="1"/>':""}</cols><sheetData>${rows.join("")}</sheetData><mergeCells count="2"><mergeCell ref="A1:${Q?"D":"C"}1"/><mergeCell ref="A2:${Q?"D":"C"}2"/></mergeCells><pageMargins left="0.4" right="0.4" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="portrait" fitToHeight="1"/></worksheet>`;
+    rows.push(`<row r="${r}">${N(r,0,p[0],3)}${S(r,1,p[1],4)}${(v===undefined||v==="")?E(r,2,5):N(r,2,num(v),5)}${Q?((ob===undefined||ob==="")?E(r,3,7):S(r,3,ob,7)):""}${K?(()=>{ const c=CUSTO[p[0]], tem=(v!==undefined&&v!==""); return (c?N(r,3,c.v,8):E(r,3,8))+((c&&tem)?N(r,4,num(v)*c.v,8):E(r,4,8)); })():""}</row>`); });
+  if(K){ const r=4+PRODS.length; let tot=0; PRODS.forEach(p=>{ const c=CUSTO[p[0]], v=dados["e"+p[0]]; if(c&&v!==undefined&&v!=="") tot+=num(v)*c.v; }); rows.push(`<row r="${r}" ht="22" customHeight="1">${S(r,0,"",4)}${S(r,1,"VALOR TOTAL DO ESTOQUE (R$)",4)}${E(r,2,4)}${E(r,3,4)}${N(r,4,tot,9)}</row>`); }
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="8" customWidth="1"/><col min="2" max="2" width="34" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/>${Q?'<col min="4" max="4" width="42" customWidth="1"/>':""}${K?'<col min="4" max="4" width="16" customWidth="1"/><col min="5" max="5" width="16" customWidth="1"/>':""}</cols><sheetData>${rows.join("")}</sheetData><mergeCells count="2"><mergeCell ref="A1:${Q?"D":K?"E":"C"}1"/><mergeCell ref="A2:${Q?"D":K?"E":"C"}2"/></mergeCells><pageMargins left="0.4" right="0.4" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="portrait" fitToHeight="1"/></worksheet>`;
   const fonts=`<fonts count="3"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font></fonts>`;
   const fills=`<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>`+["0E8F45","0A7238","E8EEF8"].map(x=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${x}"/></patternFill></fill>`).join("")+`</fills>`;
   const bd=`<borders count="2"><border/><border><left style="thin"><color rgb="FFCFDAE8"/></left><right style="thin"><color rgb="FFCFDAE8"/></right><top style="thin"><color rgb="FFCFDAE8"/></top><bottom style="thin"><color rgb="FFCFDAE8"/></bottom></border></borders>`;
   const xf=(nf,fo,fi,al,b=1)=>`<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${b}" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment ${al}/></xf>`;
   const C='horizontal="center" vertical="center"', L='horizontal="left" vertical="center"';
-  const xfs=[`<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>`, xf(0,1,3,L), xf(0,1,2,C), xf(1,2,4,C), xf(0,2,4,L), xf(0,0,0,C), `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" applyAlignment="1"><alignment ${L}/></xf>`, xf(0,0,0,L)];
+  const xfs=[`<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>`, xf(0,1,3,L), xf(0,1,2,C), xf(1,2,4,C), xf(0,2,4,L), xf(0,0,0,C), `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" applyAlignment="1"><alignment ${L}/></xf>`, xf(0,0,0,L), xf(4,0,0,C), xf(4,2,4,C)];
   const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${fonts}${fills}${bd}<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join("")}</cellXfs></styleSheet>`;
   const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const blob=xlsxZip([
@@ -293,14 +304,56 @@ $("#lnkSenha").onclick=async()=>{ const s=prompt("Digite a nova senha:"); if(!s)
 setInterval(atualizar,10000);
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) atualizar(); });
 async function sha(t){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+const fmt = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+function setTok(id,ref,exp){ TOKEN=id; REFRESH=ref; TOKEN_EXP=Date.now()+(Math.max(+exp,300)-120)*1000; try{sessionStorage.setItem("es_cu",JSON.stringify({r:ref,e:EMAIL_ADM}))}catch(_){} }
+async function fbLogin(email,senha){
+  const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FB_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password:senha,returnSecureToken:true})});
+  const j=await r.json(); if(!r.ok) throw new Error((j.error&&j.error.message)||"erro"); setTok(j.idToken,j.refreshToken,j.expiresIn); return j;
+}
+async function tokenOk(){
+  if(TOKEN && Date.now()<TOKEN_EXP) return TOKEN; if(!REFRESH) throw new Error("sem login");
+  const r=await fetch("https://securetoken.googleapis.com/v1/token?key="+FB_KEY,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(REFRESH)});
+  const j=await r.json(); if(!r.ok) throw new Error("expirou"); setTok(j.id_token,j.refresh_token,j.expires_in); return TOKEN;
+}
+const gv=(o,c)=>o==null?undefined:o[c];
+async function carregaCusto(){
+  if(!ROLE||!ROLE.custo) return; const dia=iso(dataDia(diaSel)); CUSTO_T=Date.now();
+  try{
+    const t=await tokenOk();
+    const r=await fetch(DB_URL+'/custo.json?orderBy=%22%24key%22&endAt=%22'+dia+'%22&limitToLast=10&auth='+t); if(!r.ok) throw new Error(r.status);
+    const d=await r.json()||{}, dias=Object.keys(d).sort().reverse(); const novo={};
+    PRODS.forEach(p=>{ for(const k of dias){ const v=gv(d[k],p[0]); if(v!==undefined&&v!==null){ novo[p[0]]={v:+v,d:k}; break; } } });
+    CUSTO=novo; CUSTO_ERR=false;
+  }catch(e){ CUSTO_ERR=true; }
+  CUSTO_DIA=dia; pintaCusto();
+}
+function pintaCusto(){
+  if(!(ROLE&&ROLE.custo&&aba==="estoque")) return; let tot=0, sem=0;
+  PRODS.forEach(p=>{
+    const cu=document.getElementById("cu"+p[0]), vl=document.getElementById("vl"+p[0]); if(!cu||!vl) return;
+    const c=CUSTO[p[0]], q=dados["e"+p[0]], tem=(q!==undefined&&q!=="");
+    if(c){ cu.textContent=fmt(c.v); const ant=c.d!==CUSTO_DIA; cu.classList.toggle("ant",ant); cu.title=ant?"Último custo conhecido: "+c.d.split("-").reverse().join("/"):""; }
+    else { cu.textContent=""; cu.title=""; cu.classList.remove("ant"); if(tem) sem++; }
+    if(c&&tem){ const v=num(q)*c.v; vl.textContent=fmt(v); tot+=v; } else vl.textContent="";
+  });
+  const t=document.getElementById("totv"); if(t) t.textContent="Valor do estoque: R$ "+fmt(tot)+(CUSTO_ERR?"  (custo indisponível agora)":(sem?"  ("+sem+" produto(s) sem custo)":""));
+}
+$("#lnkGest").onclick=()=>{ const g=$("#grpUsr"); g.hidden=!g.hidden; $("#lnkGest").textContent=g.hidden?"Acesso gerência (e-mail)":"Voltar ao acesso comum"; if(g.hidden){ $("#usr").value=""; $("#senha").focus(); } else $("#usr").focus(); };
 function abrir(){ $("#login").style.display="none"; $("#app").hidden=false; $("#spSenha").style.display = ROLE.tipo==="admin"?"":"none"; diaSel=diaInicial(); carregar(); }
 $("#fLogin").addEventListener("submit",async e=>{
   e.preventDefault();
+  const em=($("#usr")&&$("#usr").value||"").trim().toLowerCase();
+  if(em){
+    try{ if(!GERENCIA[em]) throw new Error("nao"); EMAIL_ADM=em; await fbLogin(em,$("#senha").value); ROLE={nome:GERENCIA[em],tipo:"admin",custo:true}; abrir(); }
+    catch(err){ $("#err").textContent = err instanceof TypeError?"Sem conexão. Tente de novo.":(err.message==="nao"?"Acesso não autorizado":"Usuário ou senha incorretos"); $("#senha").value=""; }
+    return;
+  }
   try{ const h=await sha($("#senha").value), u=USUARIOS.find(x=>x.h===h);
     if (u){ ROLE=u; try{sessionStorage.setItem("es_ok",h)}catch(_){} abrir(); } else { $("#err").textContent="Senha incorreta"; $("#senha").value=""; }
   }catch(err){ $("#err").textContent="Abra o link com https:// (endereço seguro)"; }
 });
 try{ const hh=sessionStorage.getItem("es_ok"), u=USUARIOS.find(x=>x.h===hh); if (u){ ROLE=u; abrir(); } }catch(e){}
+try{ const cu=JSON.parse(sessionStorage.getItem("es_cu")||"null"); if(cu&&cu.r&&!ROLE){ REFRESH=cu.r; EMAIL_ADM=cu.e||""; tokenOk().then(()=>{ if(!ROLE){ ROLE={nome:GERENCIA[EMAIL_ADM]||"Gerência",tipo:"admin",custo:true}; abrir(); } }).catch(()=>{ try{sessionStorage.removeItem("es_cu")}catch(_){} }); } }catch(e){}
 </script>
 <script>(function(){var b=document.getElementById("olho");if(!b)return;b.addEventListener("click",function(){var i=document.getElementById("senha"),v=i.type==="password";i.type=v?"text":"password";b.querySelector(".risco").style.display=v?"block":"none";b.setAttribute("aria-label",v?"Ocultar senha":"Mostrar senha");i.focus()})})();</script>
 </body>
