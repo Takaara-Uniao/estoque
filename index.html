@@ -73,6 +73,7 @@
   .folha.larga{width:min(860px,100%)}
   .lnkgest{display:block;text-align:center;margin-top:14px;font-size:13px;color:var(--text-brand);cursor:pointer;text-decoration:underline}
   .totv{font-size:13px;font-weight:700;color:var(--text-brand);margin:0 0 10px}
+  td.un{background:var(--surface-sunken,#E8EEF6);text-align:center;font-weight:600;font-size:12px;color:var(--text-muted,#5b6675)}
   td.cu,td.vl{background:#fff;font-weight:600;font-size:12px;color:var(--text-strong)} td.cu.ant{color:var(--text-muted);font-style:italic;font-weight:500}
   td.in.ob{text-align:left} td.in.ob input{text-align:left;padding:0 8px;font:500 12px "Urbanist",Arial,sans-serif}
   @media screen{
@@ -130,7 +131,7 @@
     <div class="folha" id="folha"><div id="conteudo"></div></div>
     <div class="rodape">
       <span id="rtxt">Digite a quantidade em estoque de cada produto. Tudo salva sozinho. Produto sem contagem fica em branco; se não tem nada, digite 0.</span>
-      &nbsp;·&nbsp;versão 04/12-A<span id="spSenha">&nbsp;·&nbsp;<a id="lnkSenha">Gerar código de nova senha</a></span>
+      &nbsp;·&nbsp;versão 04/12-B<span id="spSenha">&nbsp;·&nbsp;<a id="lnkSenha">Gerar código de nova senha</a></span>
     </div>
   </div>
 </div>
@@ -139,6 +140,7 @@
 // Cada senha (guardada como SHA-256) abre um perfil. O nome aparece em "Último lançamento".
 const USUARIOS = [{"nome": "Responsável", "tipo": "admin", "h": "7ac5a0f5d03a818853f0d3d1387a7e2d189b39106109e99460c55c941e3e54cd"}, {"nome": "Carlos", "tipo": "func", "h": "11c4fdd906371932e479f04b39c31c067ffde5d55f022b36ea3a9824cc629b69"}, {"nome": "Janivaldo", "tipo": "func", "h": "2db72e38ccbc64677cbfc32b9c009a1a0d52a5e9abc17b8974098c0b45f13db7"}];
 let ROLE = null;
+const UNID = {"12":"CX","4":"SC","20":"CX","36":"CX","104":"CX","136":"CX","152":"CX","32":"CX","24":"CX","40":"CX","56":"SC","1":"CX","37":"SC","121":"SC","9":"CX","29":"UN","77":"PC","13":"CX","33":"BD","165":"SC","5":"SC","21":"CX","25":"CX","57":"SC","173":"SC","10":"SC","42":"CX","110":"SC","146":"UN","178":"CX","194":"CX","2":"CX","34":"SC","186":"CX","30":"CX","46":"CX","150":"UN","6":"SC","22":"CX","38":"CX","90":"CX","75":"MC","39":"CX","7":"CX","47":"CX","115":"PT","15":"CX","31":"CX","79":"UN","159":"CX","179":"CX","11":"CX","27":"CX","3":"CX","19":"CX","35":"CX"};   // unidade principal (cadastro do ERP)
 const DB_URL = "https://planilha-takaara-default-rtdb.firebaseio.com";
 const FB_KEY = "AIzaSyDRXb6MVq3uS5_8xS-y15kLr_2B5CJeAwY";   // chave pública do app web (não é segredo)
 const GERENCIA = {"administrativo@takaara.com.br":"David"};   // e-mails com acesso ao custo
@@ -217,11 +219,11 @@ function desenhar(){
   $("#rtxt").textContent = Q ? "Digite a quantidade quebrada de cada produto e, se quiser, uma observação. Tudo salva sozinho. Produto sem quebra fica em branco." : "Digite a quantidade em estoque de cada produto. Tudo salva sozinho. Produto sem contagem fica em branco; se não tem nada, digite 0.";
   let h=`<div class="titulo">${br(dt)} — ${DIAS[diaSel]} — ${Q?"QUEBRA":"ESTOQUE"} — UNIÃO DISTRIBUIDORA | TAKAARA</div><div class="por" id="por"></div>${K?'<div class="totv" id="totv"></div>':""}`;
   h+= Q ? '<table><colgroup><col style="width:10%"><col style="width:34%"><col style="width:16%"><col style="width:40%"></colgroup><tr><th>COD.</th><th>PRODUTO</th><th>QUEBRA</th><th>OBSERVAÇÃO</th></tr>'
-        : (K ? '<table><colgroup><col style="width:10%"><col style="width:36%"><col style="width:14%"><col style="width:20%"><col style="width:20%"></colgroup><tr><th>COD.</th><th>PRODUTO</th><th>ESTOQUE</th><th>CUSTO MÉDIO</th><th>VALOR (R$)</th></tr>'
-             : '<table><colgroup><col style="width:14%"><col style="width:56%"><col style="width:30%"></colgroup><tr><th>COD.</th><th>PRODUTO</th><th>ESTOQUE</th></tr>');
+        : (K ? '<table><colgroup><col style="width:9%"><col style="width:32%"><col style="width:8%"><col style="width:14%"><col style="width:18%"><col style="width:19%"></colgroup><tr><th>COD.</th><th>PRODUTO</th><th>UN.</th><th>ESTOQUE</th><th>CUSTO MÉDIO</th><th>VALOR (R$)</th></tr>'
+             : '<table><colgroup><col style="width:12%"><col style="width:46%"><col style="width:12%"><col style="width:30%"></colgroup><tr><th>COD.</th><th>PRODUTO</th><th>UN.</th><th>ESTOQUE</th></tr>');
   PRODS.forEach((p,r)=>{ h+= Q
     ? `<tr class="${r%2?"":"z"}"><td class="cod">${p[0]}</td><td class="pn" title="${esc(p[1])}">${esc(p[1])}</td><td class="in"><input inputmode="decimal" data-id="q${p[0]}" autocomplete="off"></td><td class="in ob"><input type="text" maxlength="120" data-id="o${p[0]}" autocomplete="off"></td></tr>`
-    : `<tr class="${r%2?"":"z"}"><td class="cod">${p[0]}</td><td class="pn" title="${esc(p[1])}">${esc(p[1])}</td><td class="in"><input inputmode="decimal" data-id="e${p[0]}" autocomplete="off"></td>${K?`<td class="cu" id="cu${p[0]}"></td><td class="vl" id="vl${p[0]}"></td>`:""}</tr>`; });
+    : `<tr class="${r%2?"":"z"}"><td class="cod">${p[0]}</td><td class="pn" title="${esc(p[1])}">${esc(p[1])}</td><td class="un">${UNID[p[0]]||""}</td><td class="in"><input inputmode="decimal" data-id="e${p[0]}" autocomplete="off"></td>${K?`<td class="cu" id="cu${p[0]}"></td><td class="vl" id="vl${p[0]}"></td>`:""}</tr>`; });
   h+='</table>';
   $("#conteudo").innerHTML=h;
   document.querySelectorAll("input[data-id]").forEach(el=>{ el.value = dados[el.dataset.id] ?? ""; });
