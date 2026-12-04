@@ -93,7 +93,8 @@
     html{-webkit-print-color-adjust:exact;print-color-adjust:exact} .folha.larga{width:100%} td.in.ob input{font-size:8px}
     th{position:static!important} td,th{height:4.35mm!important;font-size:8px} td.in input{font-size:8.5px}
     tr.foco td.in{background:#fff} tr.foco td.cod,tr.foco td.pn{background:var(--surface-sunken);color:var(--text-strong)}
-    .titulo{font-size:12px}
+    .titulo{font-size:12px} tr.np{display:none!important}
+    td.tpl{text-align:right;font-weight:700;background:var(--green-700);color:#fff;padding-right:8px} td.tpv{font-weight:700;background:var(--green-700);color:#fff;text-align:center}
   }
 </style>
 </head>
@@ -131,7 +132,7 @@
     <div class="folha" id="folha"><div id="conteudo"></div></div>
     <div class="rodape">
       <span id="rtxt">Digite a quantidade em estoque de cada produto. Tudo salva sozinho. Produto sem contagem fica em branco; se não tem nada, digite 0.</span>
-      &nbsp;·&nbsp;versão 04/12-B<span id="spSenha">&nbsp;·&nbsp;<a id="lnkSenha">Gerar código de nova senha</a></span>
+      &nbsp;·&nbsp;versão 04/12-C<span id="spSenha">&nbsp;·&nbsp;<a id="lnkSenha">Gerar código de nova senha</a></span>
     </div>
   </div>
 </div>
@@ -240,7 +241,16 @@ document.addEventListener("input",e=>{
 function limparFoco(){ document.querySelectorAll("tr.foco").forEach(x=>x.classList.remove("foco")); }
 document.addEventListener("focusin",e=>{ limparFoco(); if(e.target.matches&&e.target.matches("input[data-id]")) e.target.closest("tr").classList.add("foco"); });
 document.addEventListener("focusout",e=>{ if(!e.relatedTarget) limparFoco(); });
-window.addEventListener("beforeprint",limparFoco);
+function totalValor(){ let t=0; PRODS.forEach(p=>{ const c=CUSTO[p[0]], q=dados["e"+p[0]]; if(c&&q!==undefined&&q!=="") t+=num(q)*c.v; }); return t; }
+function prepImpressao(){
+  limparFoco(); if(!(ROLE&&ROLE.custo&&aba==="estoque")) return;
+  const tb=document.querySelector("#conteudo table"); if(!tb||tb.querySelector("tr.tp")) return;
+  tb.querySelectorAll("tr").forEach(tr=>{ const i=tr.querySelector('input[data-id^="e"]'); if(i&&String(i.value).trim()==="") tr.classList.add("np"); });
+  const n=tb.rows[0].cells.length, tr=document.createElement("tr"); tr.className="tp";
+  tr.innerHTML=`<td colspan="${n-1}" class="tpl">TOTAL GERAL</td><td class="tpv">${fmt(totalValor())}</td>`; tb.appendChild(tr);
+}
+function fimImpressao(){ document.querySelectorAll("tr.np").forEach(x=>x.classList.remove("np")); document.querySelectorAll("tr.tp").forEach(x=>x.remove()); }
+window.addEventListener("beforeprint",prepImpressao); window.addEventListener("afterprint",fimImpressao);
 document.addEventListener("keydown",e=>{
   const el=e.target; if(!el.matches||!el.matches("input[data-id]")) return;
   const ins=[...document.querySelectorAll('input[data-id^="'+el.dataset.id[0]+'"]')], i=ins.indexOf(el);
