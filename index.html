@@ -84,7 +84,7 @@
     #wrap>.folha{margin:16px 24px}
     #wrap>.rodape{margin:12px 24px 24px}
   }
-  @media (max-width:760px){ #bar{padding:10px 12px} #bar button{height:44px} #bar .ic{width:44px} #wrap>.folha{margin:12px!important} #bar .seg button{height:40px} .abas{margin:12px 12px 0} .aba{height:44px;flex:1} }
+  @media (max-width:760px){ td,th{height:36px} td.pn{white-space:normal;line-height:1.1;font-size:11.5px;padding:0 6px;text-overflow:clip;display:table-cell;vertical-align:middle;word-break:break-word} td.cod{font-size:11px} #bar{padding:10px 12px} #bar button{height:44px} #bar .ic{width:44px} #wrap>.folha{margin:12px!important} #bar .seg button{height:40px} .abas{margin:12px 12px 0} .aba{height:44px;flex:1} }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   @page{size:A4 portrait;margin:6mm}
   @media print{
@@ -138,7 +138,7 @@
     <div class="folha" id="folha"><div id="conteudo"></div></div>
     <div class="rodape">
       <span id="rtxt">Digite a quantidade em estoque de cada produto. Tudo salva sozinho. Produto sem contagem fica em branco; se não tem nada, digite 0.</span>
-      &nbsp;·&nbsp;versão 07/12-B<span id="spSenha">&nbsp;·&nbsp;<a id="lnkSenha">Gerar código de nova senha</a></span>
+      &nbsp;·&nbsp;versão 07/12-C<span id="spSenha">&nbsp;·&nbsp;<a id="lnkSenha">Gerar código de nova senha</a></span>
     </div>
   </div>
 </div>
@@ -234,7 +234,7 @@ function desenhar(){
     : `<tr class="${r%2?"":"z"}"><td class="cod">${p[0]}</td><td class="pn" title="${esc(p[1])}">${esc(p[1])}</td><td class="un">${UNID[p[0]]||""}</td><td class="in"><input inputmode="decimal" data-id="e${p[0]}" autocomplete="off"></td>${K?`<td class="cu" id="cu${p[0]}"></td><td class="vl" id="vl${p[0]}"></td>`:""}</tr>`; });
   for(let i=1;i<=NEXTRA;i++){ h+= Q
     ? `<tr class="ex"><td class="cod">+</td><td class="in nm"><input type="text" maxlength="40" placeholder="Outro produto" data-id="m${i}" autocomplete="off"></td><td class="in"><input inputmode="decimal" data-id="y${i}" autocomplete="off"></td><td class="in ob"><input type="text" maxlength="120" data-id="z${i}" autocomplete="off"></td></tr>`
-    : `<tr class="ex"><td class="cod">+</td><td class="in nm"><input type="text" maxlength="40" placeholder="Outro produto (fora da lista)" data-id="n${i}" autocomplete="off"></td><td class="un"></td><td class="in"><input inputmode="decimal" data-id="x${i}" autocomplete="off"></td>${K?'<td class="cu"></td><td class="vl"></td>':""}</tr>`; }
+    : `<tr class="ex"><td class="cod">+</td><td class="in nm"><input type="text" maxlength="40" placeholder="Outro produto" data-id="n${i}" autocomplete="off"></td><td class="un"></td><td class="in"><input inputmode="decimal" data-id="x${i}" autocomplete="off"></td>${K?'<td class="cu"></td><td class="vl"></td>':""}</tr>`; }
   h+='</table>';
   $("#conteudo").innerHTML=h;
   document.querySelectorAll("input[data-id]").forEach(el=>{ el.value = dados[el.dataset.id] ?? ""; });
